@@ -651,7 +651,7 @@ def main_menu():
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="OCipher", description="OCipher — Classical Cipher Tool (owlsec.org)")
-    parser.add_argument("--version", action="version", version="OCipher 2.0")
+    parser.add_argument("--version", action="version", version="OCipher 1.0")
     parser.parse_args()
     try:
         main_menu()

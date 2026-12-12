@@ -39,7 +39,7 @@ def banner():
   ╚██████╔╝╚██████╗██║██║     ██║  ██║███████╗██║  ██║
    ╚═════╝  ╚═════╝╚═╝╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
 """, C.CYAN))
-    print(color("          Classical Cipher Tool  v2.0", C.MAGENTA))
+    print(color("          Classical Cipher Tool  v1.0", C.MAGENTA))
     print(color("  Caesar|Vigenere|Playfair|Affine|Rail|Bacon|XOR", C.WHITE))
     print()
     print(color("  Author  : ", C.DIM + C.WHITE) + color("khaled.s.haddad", C.CYAN) +
