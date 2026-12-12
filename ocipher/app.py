@@ -1,22 +1,9 @@
-# ============================================================
-#                 OCipher - Classical Cipher Tool
-#   Caesar | Vigenere | ROT13 | Atbash | Playfair | Rail Fence
-#   Beaufort | Affine | Bacon | Polybius | XOR | Auto-Detect
-#
-#   Author  : khaled.s.haddad
-#   Website : owlsec.org
-#   Version : 2.0
-# ============================================================
-
 from __future__ import annotations
 
-import os
-import sys
 import json
-import string
+import os
 from datetime import datetime
 
-# ─── COLORS ──────────────────────────────────────────────────
 class C:
     RED     = "\033[91m"
     GREEN   = "\033[92m"
@@ -30,16 +17,19 @@ class C:
     DIM     = "\033[2m"
     ORANGE  = "\033[38;5;214m"
 
+
 def color(text, clr):
     return f"{clr}{text}{C.RESET}"
 
+
 HELP_INNER = 60
+
 
 def _box_line(inner: str, border_clr, text_clr) -> None:
     text = inner[:HELP_INNER].ljust(HELP_INNER)
     print(color("║", border_clr) + color(text, text_clr) + color("║", border_clr))
 
-# ─── BANNER ──────────────────────────────────────────────────
+
 def banner():
     print(color(r"""
    ██████╗  ██████╗██╗██████╗ ██╗  ██╗███████╗██████╗
@@ -57,7 +47,7 @@ def banner():
     print(color("─" * 62, C.CYAN))
     print()
 
-# ─── HELP ────────────────────────────────────────────────────
+
 def show_help():
     print()
     print(color("╔" + "═" * HELP_INNER + "╗", C.CYAN))
@@ -101,12 +91,14 @@ def show_help():
     print(color("╚" + "═" * HELP_INNER + "╝", C.CYAN))
     print()
 
-# ─── HELPERS ─────────────────────────────────────────────────
+
 def clear():
     os.system("cls" if os.name == "nt" else "clear")
 
+
 def pause():
     input(color("\n  [↩] Press Enter to return to main menu...", C.YELLOW))
+
 
 def print_header(title):
     print()
@@ -114,17 +106,21 @@ def print_header(title):
     print(color("  " + title, C.BOLD + C.CYAN))
     print(color("─" * 62, C.CYAN))
 
+
 def get_stamp():
     return datetime.now().strftime("%Y%m%d_%H%M%S")
+
 
 def get_mode():
     print(color("\n  [E] Encrypt   [D] Decrypt", C.WHITE))
     m = input(color("  [»] Mode: ", C.YELLOW)).strip().upper()
     return m if m in ("E", "D") else None
 
+
 def get_text():
     t = input(color("  [»] Enter text: ", C.CYAN)).strip()
     return t if t else None
+
 
 def print_result(cipher_name, mode, original, result, extra="", note=""):
     mode_label = {"E": "Encrypt", "D": "Decrypt", "E/D": "Encrypt/Decrypt"}.get(mode, mode)
@@ -139,6 +135,7 @@ def print_result(cipher_name, mode, original, result, extra="", note=""):
     if note:
         print(f"  {color('Note      :', C.DIM)} {color(note, C.DIM)}")
     print(color("─" * 62, C.CYAN))
+
 
 def export_result(data, prefix="ocipher"):
     print()
@@ -164,6 +161,7 @@ def export_result(data, prefix="ocipher"):
             f.write("─" * 60 + "\n\n")
         print(color("  [✔] Logged to ocipher_log.txt", C.GREEN))
 
+
 def english_score(text: str) -> float:
     if not text:
         return 0.0
@@ -179,3 +177,7 @@ def english_score(text: str) -> float:
             score += 12
     return score / max(letters, 1)
 
+
+def set_no_color(flag: bool = True) -> None:
+    global _NO_COLOR
+    _NO_COLOR = flag

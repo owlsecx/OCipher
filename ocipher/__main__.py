@@ -1,4 +1,4 @@
-from .entry import main
+from ocipher.cipher_implementations import main
 
 if __name__ == "__main__":
     main()

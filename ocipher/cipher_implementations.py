@@ -1,10 +1,10 @@
-from .ui import *  # noqa: F401,F403
-from . import ui as _ui
-globals().update({k: v for k, v in vars(_ui).items() if not k.startswith("__")})
+from __future__ import annotations
 
-# ═══════════════════════════════════════════════════════════
-#                     CIPHER IMPLEMENTATIONS
-# ═══════════════════════════════════════════════════════════
+import argparse
+import string
+import sys
+
+from .app import C, banner, clear, color, english_score, export_result, get_mode, get_text, pause, print_header, print_result, show_help
 
 def caesar(text, shift, mode):
     if mode == "D":
@@ -17,6 +17,7 @@ def caesar(text, shift, mode):
         else:
             result.append(ch)
     return "".join(result)
+
 
 def cipher_caesar():
     print_header("Caesar Cipher")
@@ -39,8 +40,10 @@ def cipher_caesar():
     export_result({"cipher": "Caesar", "mode": mode, "shift": shift,
                    "input": text, "output": result})
 
+
 def rot13(text):
     return caesar(text, 13, "E")
+
 
 def cipher_rot13():
     print_header("ROT13 Cipher")
@@ -52,6 +55,7 @@ def cipher_rot13():
     print_result("ROT13", "E/D", text, result)
     export_result({"cipher": "ROT13", "input": text, "output": result})
 
+
 def atbash(text):
     result = []
     for ch in text:
@@ -62,6 +66,7 @@ def atbash(text):
             result.append(ch)
     return "".join(result)
 
+
 def cipher_atbash():
     print_header("Atbash Cipher")
     print(color("  Atbash is symmetric — same function encrypts and decrypts.", C.DIM))
@@ -71,6 +76,7 @@ def cipher_atbash():
     result = atbash(text)
     print_result("Atbash", "E/D", text, result)
     export_result({"cipher": "Atbash", "input": text, "output": result})
+
 
 def vigenere(text, key, mode):
     key = "".join(c for c in key.upper() if c.isalpha())
@@ -89,6 +95,7 @@ def vigenere(text, key, mode):
         else:
             result.append(ch)
     return "".join(result)
+
 
 def cipher_vigenere():
     print_header("Vigenere Cipher")
@@ -110,6 +117,7 @@ def cipher_vigenere():
     export_result({"cipher": "Vigenere", "mode": mode, "key": letters,
                    "input": text, "output": result})
 
+
 def beaufort(text, key):
     key = "".join(c for c in key.upper() if c.isalpha())
     if not key:
@@ -125,6 +133,7 @@ def beaufort(text, key):
         else:
             result.append(ch)
     return "".join(result)
+
 
 def cipher_beaufort():
     print_header("Beaufort Cipher")
@@ -143,13 +152,16 @@ def cipher_beaufort():
     print_result("Beaufort", "E/D", text, result, letters)
     export_result({"cipher": "Beaufort", "key": letters, "input": text, "output": result})
 
+
 AFFINE_VALID_A = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]
+
 
 def mod_inverse(a, m=26):
     for x in range(1, m):
         if (a * x) % m == 1:
             return x
     return None
+
 
 def affine(text, a, b, mode):
     if a not in AFFINE_VALID_A:
@@ -170,6 +182,7 @@ def affine(text, a, b, mode):
         else:
             result.append(ch)
     return "".join(result)
+
 
 def cipher_affine():
     print_header("Affine Cipher")
@@ -194,6 +207,7 @@ def cipher_affine():
     export_result({"cipher": "Affine", "mode": mode, "a": a, "b": b,
                    "input": text, "output": result})
 
+
 def build_playfair_matrix(key):
     key = "".join(c for c in key.upper() if c.isalpha()).replace("J", "I")
     seen = []
@@ -204,6 +218,7 @@ def build_playfair_matrix(key):
             seen.append(ch)
     return [seen[i * 5:(i + 1) * 5] for i in range(5)]
 
+
 def find_pos(matrix, ch):
     ch = ch.upper().replace("J", "I")
     for r in range(5):
@@ -211,6 +226,7 @@ def find_pos(matrix, ch):
             if matrix[r][c] == ch:
                 return r, c
     return None, None
+
 
 def playfair_prep(text):
     text = "".join(c for c in text.upper().replace("J", "I") if c.isalpha())
@@ -231,6 +247,7 @@ def playfair_prep(text):
             i += 1
     return result
 
+
 def playfair(text, key, mode):
     matrix = build_playfair_matrix(key)
     pairs = playfair_prep(text)
@@ -248,6 +265,7 @@ def playfair(text, key, mode):
         else:
             result.append(matrix[r1][c2] + matrix[r2][c1])
     return "".join(result)
+
 
 def cipher_playfair():
     print_header("Playfair Cipher")
@@ -271,6 +289,7 @@ def cipher_playfair():
     export_result({"cipher": "Playfair", "mode": mode, "key": letters,
                    "input": text, "output": result})
 
+
 def rail_fence_encrypt(text, rails):
     fence = [[] for _ in range(rails)]
     rail, direction = 0, 1
@@ -282,6 +301,7 @@ def rail_fence_encrypt(text, rails):
             direction = -1
         rail += direction
     return "".join("".join(r) for r in fence)
+
 
 def rail_fence_decrypt(text, rails):
     n = len(text)
@@ -304,6 +324,7 @@ def rail_fence_decrypt(text, rails):
         ptrs[r] += 1
     return "".join(result)
 
+
 def cipher_rail_fence():
     print_header("Rail Fence Cipher")
     mode = get_mode()
@@ -324,6 +345,7 @@ def cipher_rail_fence():
     export_result({"cipher": "Rail Fence", "mode": mode, "rails": rails,
                    "input": text, "output": result})
 
+
 BACON_MAP = {
     "A": "AAAAA", "B": "AAAAB", "C": "AAABA", "D": "AAABB", "E": "AABAA",
     "F": "AABAB", "G": "AABBA", "H": "AABBB", "I": "ABAAA", "J": "ABAAA",
@@ -331,9 +353,14 @@ BACON_MAP = {
     "P": "ABBBA", "Q": "ABBBB", "R": "BAAAA", "S": "BAAAB", "T": "BAABA",
     "U": "BAABB", "V": "BAABB", "W": "BABAA", "X": "BABAB", "Y": "BABBA", "Z": "BABBB",
 }
+
+
 BACON_REV = {}
+
+
 for _k, _v in BACON_MAP.items():
     BACON_REV.setdefault(_v, _k)
+
 
 def bacon_encrypt(text):
     result = []
@@ -344,12 +371,14 @@ def bacon_encrypt(text):
             continue
     return " ".join(result)
 
+
 def bacon_decrypt(text):
     result = []
     for group in text.split():
         group = group.upper()
         result.append(BACON_REV.get(group, "?"))
     return "".join(result)
+
 
 def cipher_bacon():
     print_header("Bacon's Cipher")
@@ -364,6 +393,7 @@ def cipher_bacon():
     print_result("Bacon", mode, text, result)
     export_result({"cipher": "Bacon", "mode": mode, "input": text, "output": result})
 
+
 POLYBIUS_GRID = [
     ["A", "B", "C", "D", "E"],
     ["F", "G", "H", "I", "K"],
@@ -371,6 +401,7 @@ POLYBIUS_GRID = [
     ["Q", "R", "S", "T", "U"],
     ["V", "W", "X", "Y", "Z"],
 ]
+
 
 def polybius_encrypt(text):
     result = []
@@ -388,6 +419,7 @@ def polybius_encrypt(text):
                 break
     return " ".join(result)
 
+
 def polybius_decrypt(text):
     tokens = text.split()
     result = []
@@ -400,6 +432,7 @@ def polybius_decrypt(text):
             else:
                 result.append("?")
     return "".join(result)
+
 
 def cipher_polybius():
     print_header("Polybius Square Cipher")
@@ -414,12 +447,15 @@ def cipher_polybius():
     print_result("Polybius", mode, text, result)
     export_result({"cipher": "Polybius", "mode": mode, "input": text, "output": result})
 
+
 def xor_bytes(data: bytes, key: bytes) -> bytes:
     return bytes(b ^ key[i % len(key)] for i, b in enumerate(data))
+
 
 def _looks_hex(s: str) -> bool:
     s = s.replace(" ", "").replace("0x", "")
     return len(s) >= 2 and len(s) % 2 == 0 and all(c in "0123456789abcdefABCDEF" for c in s)
+
 
 def cipher_xor():
     print_header("XOR Cipher")
@@ -448,6 +484,7 @@ def cipher_xor():
     export_result({"cipher": "XOR", "mode": mode, "key": key,
                    "input": text, "output": result})
 
+
 def cipher_brute_force():
     print_header("Brute Force — Caesar All Shifts")
     text = get_text()
@@ -471,6 +508,7 @@ def cipher_brute_force():
     print(color(f"  Best English score: shift {best_shift} → {scored[best_shift][1]}", C.GREEN))
     export_result({"cipher": "Caesar Brute Force", "input": text,
                    "best_shift": best_shift, "all_shifts": results})
+
 
 def auto_detect(text):
     clues = []
@@ -517,6 +555,7 @@ def auto_detect(text):
     clues.sort(key=lambda x: {"HIGH": 0, "MEDIUM": 1, "LOW": 2}.get(x[1], 3))
     return clues
 
+
 def cipher_auto_detect():
     print_header("Auto-Detect Cipher Type")
     text = get_text()
@@ -536,3 +575,91 @@ def cipher_auto_detect():
     print(color("  Tip: try HIGH matches first. Plain English should not", C.DIM))
     print(color("  rank ROT13/Atbash as HIGH.", C.DIM))
 
+
+CIPHERS = [
+    ("Caesar Cipher",      cipher_caesar),
+    ("ROT13",              cipher_rot13),
+    ("Atbash Cipher",      cipher_atbash),
+    ("Vigenere Cipher",    cipher_vigenere),
+    ("Beaufort Cipher",    cipher_beaufort),
+    ("Affine Cipher",      cipher_affine),
+    ("Playfair Cipher",    cipher_playfair),
+    ("Rail Fence Cipher",  cipher_rail_fence),
+    ("Bacon's Cipher",     cipher_bacon),
+    ("Polybius Square",    cipher_polybius),
+    ("XOR Cipher",         cipher_xor),
+    ("Brute Force Caesar", cipher_brute_force),
+    ("Auto-Detect Cipher", cipher_auto_detect),
+]
+
+
+def _menu_item(num, name, clr=C.GREEN):
+    return color(f"[{num:2}]", clr) + "  " + color(name, C.WHITE)
+
+
+def main_menu():
+    while True:
+        clear()
+        banner()
+
+        left = CIPHERS[:7]
+        right = CIPHERS[7:]
+        name_w = max(len(n) for n, _ in CIPHERS)
+        rows = max(len(left), len(right))
+        for i in range(rows):
+            lnum, lname = i + 1, left[i][0]
+            left_s = "  " + color(f"[{lnum:2}]", C.GREEN) + "  " + color(lname.ljust(name_w), C.WHITE)
+            if i < len(right):
+                rnum, rname = i + 8, right[i][0]
+                right_s = "   " + color(f"[{rnum:2}]", C.GREEN) + "  " + color(rname, C.WHITE)
+            else:
+                right_s = ""
+            print(left_s + right_s)
+
+        print()
+        print(color("  [H]", C.YELLOW) + color("  Help", C.WHITE) +
+              color("              ─ Usage guide", C.DIM))
+        print(color("  [0]", C.RED) + color("  Exit", C.WHITE) +
+              color("              ─ Quit OCipher", C.DIM))
+        print()
+        print(color("─" * 62, C.CYAN))
+
+        choice = input(color("\n  [»] Select cipher: ", C.YELLOW)).strip().upper()
+
+        if choice == "0":
+            print(color("\n  [✔] Goodbye! — owlsec.org\n", C.GREEN))
+            sys.exit(0)
+        elif choice == "H":
+            clear()
+            banner()
+            show_help()
+            pause()
+        else:
+            try:
+                idx = int(choice) - 1
+                if 0 <= idx < len(CIPHERS):
+                    clear()
+                    CIPHERS[idx][1]()
+                    pause()
+                else:
+                    print(color("  [✘] Invalid option.", C.RED))
+                    pause()
+            except ValueError:
+                print(color("  [✘] Invalid option. Type H for help.", C.RED))
+                pause()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="OCipher", description="OCipher — Classical Cipher Tool (owlsec.org)")
+    parser.add_argument("--version", action="version", version="OCipher 2.0")
+    parser.parse_args()
+    try:
+        main_menu()
+    except EOFError:
+        print(color("\n\n  [✔] Goodbye! — owlsec.org\n", C.GREEN))
+    except KeyboardInterrupt:
+        print(color("\n\n  [!] Interrupted by user. Exiting...\n", C.YELLOW))
+        sys.exit(0)
+    except Exception as e:
+        print(color(f"\n  [✘] Error: {e}", C.RED))
+        sys.exit(1)

@@ -1,21 +1,13 @@
-"""OCipher — Classical Cipher Tool."""
+# OCipher — classical cipher toolkit.
+#
+# Encrypt / decrypt and (where applicable) break classical ciphers: Caesar,
+# ROT13, Atbash, Vigenere, Beaufort, Affine, Playfair, Rail Fence, Bacon,
+# Polybius and XOR, with an English-score helper for cryptanalysis.
+#
+# Author  : khaled.s.haddad
+# Website : owlsec.org
 
-
-
-_ORDER = ['ui', 'ciphers', 'menu', 'entry']
-
-def _share_namespace():
-    """Give every module the same names the original single file had, so
-    later helpers are visible to earlier ones at call time."""
-    import importlib
-    mods = []
-    ns = {}
-    for name in _ORDER:
-        mod = importlib.import_module(f"{__name__}.{name}")
-        mods.append(mod)
-        ns.update({k: v for k, v in vars(mod).items() if not k.startswith("__")})
-    for mod in mods:
-        vars(mod).update(ns)
-
-_share_namespace()
-
+__version__ = "2.0"
+__author__ = "khaled.s.haddad"
+__website__ = "owlsec.org"
+__license__ = "GPL-3.0"

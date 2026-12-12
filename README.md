@@ -10,11 +10,11 @@ Caesar · Vigenère · Playfair · Affine · Rail Fence · Bacon · XOR · auto-
   <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-2.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OCipher/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OCipher/releases/tag/v2.0"><b>⬇️ Download v2.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -70,7 +70,7 @@ for modern cryptography (use OCrypt for that).
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OCipher` from the
-[v1.0 release](https://github.com/owlsecx/OCipher/releases/tag/v1.0):
+[v2.0 release](https://github.com/owlsecx/OCipher/releases/tag/v2.0):
 
 ```bash
 chmod +x OCipher
@@ -90,11 +90,12 @@ python3 -m ocipher
 ## 🚀 Usage
 
 ```bash
-OCipher        # interactive menu
+OCipher             # interactive menu
+OCipher --version   # print version and exit
 ```
 
 In the menu: choose a cipher by number, press **H** for the usage guide, or **0** to exit.
-There are no command-line flags; the original tool is menu-driven.
+The tool is menu-driven; the only command-line flags are `--help` and `--version`.
 
 ---
 
@@ -105,12 +106,11 @@ LICENSE
 README.md
 pyproject.toml
 .gitignore
+OCipher.desktop
 ocipher/__init__.py
 ocipher/__main__.py
-ocipher/ciphers.py
-ocipher/entry.py
-ocipher/menu.py
-ocipher/ui.py
+ocipher/app.py
+ocipher/cipher_implementations.py
 ```
 
 ---

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OCipher
+Comment=OWL classical cipher toolkit — Caesar, Vigenere, Playfair, XOR
+Exec=OCipher
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OCipher;
+StartupNotify=true

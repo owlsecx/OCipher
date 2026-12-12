@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ocipher"
 version = "2.0"
-description = "Classical cipher toolkit — Caesar, Vigenère, Playfair, XOR and auto-detect"
+description = "Classical cipher toolkit (Caesar, Vigenere, Playfair, XOR and more)"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "GPL-3.0" }
@@ -15,7 +15,7 @@ authors = [{ name = "khaled.s.haddad" }]
 Homepage = "https://owlsec.org"
 
 [project.scripts]
-OCipher = "ocipher.entry:main"
+OCipher = "ocipher.cipher_implementations:main"
 
 [tool.setuptools]
 packages = ["ocipher"]
