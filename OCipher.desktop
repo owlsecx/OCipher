@@ -1,5 +1,6 @@
 [Desktop Entry]
 Type=Application
+Version=1.0
 Name=OCipher
 Comment=OWL classical cipher toolkit — Caesar, Vigenere, Playfair, XOR
 Exec=OCipher
