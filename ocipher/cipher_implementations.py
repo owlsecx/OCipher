@@ -649,10 +649,33 @@ def main_menu():
                 pause()
 
 
+def cli_crack(text: str, as_json: bool) -> int:
+    """Scriptable auto-crack: rank likely classical ciphers for TEXT."""
+    clues = auto_detect(text)
+    if as_json:
+        import json as _json
+        print(_json.dumps({
+            "input": text,
+            "candidates": [{"cipher": n, "confidence": c, "result": r} for n, c, r in clues],
+        }, indent=2, ensure_ascii=False))
+        return 0 if clues else 1
+    print(color(f"  OCipher — auto-crack  ({len(clues)} candidate(s))", C.CYAN + C.BOLD))
+    if not clues:
+        print(color("  [!] No candidate decryption found.", C.YELLOW))
+        return 1
+    for name, conf, res in clues:
+        print(f"  [{conf:<6}] {color(name, C.GREEN)}: {res}")
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="OCipher", description="OCipher — Classical Cipher Tool (owlsec.org)")
-    parser.add_argument("--version", action="version", version="OCipher 1.0")
-    parser.parse_args()
+    parser.add_argument("--version", action="version", version="OCipher 2.0.0")
+    parser.add_argument("--crack", metavar="TEXT", help="Auto-detect & break a classical cipher (scriptable)")
+    parser.add_argument("--json", action="store_true", help="With --crack: emit JSON")
+    args = parser.parse_args()
+    if args.crack is not None:
+        sys.exit(cli_crack(args.crack, args.json))
     try:
         main_menu()
     except EOFError:
